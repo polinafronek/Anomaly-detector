@@ -1,0 +1,2 @@
+saddr,sport,daddr,dport,protocol,duration,spkts,dpkts,sbytes,dbytes,bytes_per_second,pkts_per_second,spkts_per_second,dpkts_per_second,bytes,TnBPSrcIP,pkts,TnP_PerProto,TnP_Per_Dport,TnP_Per_Sport,AR_P_Proto_P_SrcIP,AR_P_Proto_P_DstIP,N_IN_Conn_P_DstIP,N_IN_Conn_P_SrcIP,AR_P_Proto_P_Sport,AR_P_Proto_P_Dport,mean,max,min,std
+33554442,53,167772162,12345,6,12.5,8,6,1024,2048,245.76,1.12,0.64,0.48,3072,10.2,14,2.1,1.8,1.5,0.02,0.03,4,3,0.01,0.02,512,1200,64,180.5

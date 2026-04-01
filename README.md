@@ -1,3 +1,4 @@
+<<<<<<< README.md
 # Детектор аномалий IoT
 
 ## Запуск (Docker)
@@ -40,3 +41,5 @@ streamlit run ui/app.py
 export DETECTOR_API_KEY=test-secret
 pytest -q
 ```
+=======
+# project_2266

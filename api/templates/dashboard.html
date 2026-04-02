@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/dashboard/assets/style.css?v=13" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  </head>
+  <body class="page-dashboard">
+    <header class="topbar topbar--compact">
+      <div class="brand">
+        <div class="brand-mark">IS</div>
+        <div>
+          <h1>{{ title }}</h1>
+          <span>Мониторинг IoT-шлюза</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout layout--scroll">
+      <div class="grid-main">
+        <div class="kpi-row kpi-row--compact">
+          <div class="card kpi kpi--sm">
+            <div class="val mono" id="kpi-conn">—</div>
+            <div class="lbl">Активных сессий</div>
+          </div>
+          <div class="card kpi kpi--sm">
+            <div class="val mono" id="kpi-cpu">—</div>
+            <div class="lbl">CPU, %</div>
+          </div>
+          <div class="card kpi kpi--sm">
+            <div class="val mono" id="kpi-up">—</div>
+            <div class="lbl">Исходящий, КБ/с</div>
+          </div>
+          <div class="card kpi kpi--sm">
+            <div class="val mono" id="kpi-down">—</div>
+            <div class="lbl">Входящий, КБ/с</div>
+          </div>
+        </div>
+
+        <div class="card chart-card chart-card--wide">
+          <h2>Трафик шлюза: исходящий, входящий и аномальный (КБ/с)</h2>
+          <div class="chart-wrap chart-wrap--tall"><canvas id="chartLine"></canvas></div>
+        </div>
+
+        <div class="charts-row4">
+          <div class="card chart-card">
+            <h2>Быстрая классификация (шлюз)</h2>
+            <div class="chart-wrap chart-wrap--donut"><canvas id="chartDonut"></canvas></div>
+          </div>
+          <div class="card chart-card">
+            <h2>Протоколы, %</h2>
+            <div class="chart-wrap chart-wrap--mid"><canvas id="chartProto"></canvas></div>
+          </div>
+          <div class="card chart-card">
+            <h2>Пакетов / с</h2>
+            <div class="chart-wrap chart-wrap--mid"><canvas id="chartPkts"></canvas></div>
+          </div>
+          <div class="card chart-card">
+            <h2>Признаки</h2>
+            <div class="chart-wrap chart-wrap--mid"><canvas id="chartBars"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card card--packets">
+          <h2>Недавние потоки и пакеты</h2>
+          <div class="table-wrap table-wrap--packets">
+            <table>
+              <thead>
+                <tr>
+                  <th>Время</th>
+                  <th>Устройство</th>
+                  <th>Src</th>
+                  <th>Dst</th>
+                  <th>Proto</th>
+                  <th>Порты</th>
+                  <th>Байт</th>
+                  <th>Вердикт</th>
+                </tr>
+              </thead>
+              <tbody id="packets-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side side--scroll">
+        <div class="card card--tight">
+            <h2>Быстрая классификация</h2>
+          <p class="side-hint">Лёгкие правила на шлюзе; итоговая метка — у детектора ML.</p>
+          <div id="pred-list-ui" class="pred-grid pred-grid--tight"></div>
+        </div>
+        <div class="card card--tight">
+          <h2>Детектор (ML)</h2>
+          <p class="side-hint">Gradient Boosting по агрегированным признакам потока.</p>
+          <div id="pred-list-ml" class="pred-grid pred-grid--tight"></div>
+        </div>
+        <div class="card card--tight card--findings">
+          <h2>Аномалии</h2>
+          <div class="table-wrap table-wrap--findings">
+            <table class="table-findings">
+              <thead>
+                <tr>
+                  <th>Время</th>
+                  <th>Тип угрозы</th>
+                  <th>Показатели</th>
+                </tr>
+              </thead>
+              <tbody id="findings-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <script src="/dashboard/assets/app.js?v=13"></script>
+  </body>
+</html>

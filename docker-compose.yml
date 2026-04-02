@@ -1,0 +1,32 @@
+services:
+  detector-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    environment:
+      DETECTOR_API_KEY: ${DETECTOR_API_KEY:-changeme}
+      DETECTOR_MODELS_DIR: /app/models
+      DETECTOR_PACKET_CAPTURE: ${DETECTOR_PACKET_CAPTURE:-1}
+      DETECTOR_CAPTURE_IFACE: ${DETECTOR_CAPTURE_IFACE:-}
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/v1/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  detector-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    environment:
+      DETECTOR_API_URL: http://detector-api:8000
+      DETECTOR_API_KEY: ${DETECTOR_API_KEY:-changeme}
+    ports:
+      - "8501:8501"
+    depends_on:
+      - detector-api
